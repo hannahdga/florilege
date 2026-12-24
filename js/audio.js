@@ -4,26 +4,27 @@
 // (a última porque fica muda quando o iPhone está no silencioso).
 const tocador = new Audio();
 const ESPERA = 1200; // ms: alguns navegadores deixam o play() pendurado, sem erro
-let botaoAtual = null, pedido = 0, contexto = null, fonte = null, direto = true, comBlob = true;
+let velocidade = 1, aoFim = null, botaoAtual = null, pedido = 0, contexto = null, fonte = null, direto = true, comBlob = true;
 
 async function peloContexto(dados, meu) {
   contexto ??= new AudioContext();
   await contexto.resume();
   const som = await contexto.decodeAudioData(dados);
   if (meu !== pedido) return;
-  fonte = contexto.createBufferSource(); fonte.buffer = som; fonte.connect(contexto.destination);
-  fonte.onended = () => { if (meu === pedido) parar(); };
+  fonte = contexto.createBufferSource(); fonte.buffer = som; fonte.playbackRate.value = velocidade; fonte.connect(contexto.destination);
+  fonte.onended = () => { if (meu === pedido) terminou(); };
   fonte.start();
 }
 async function peloAudio(url) {
-  tocador.src = url;
+  tocador.src = url; tocador.defaultPlaybackRate = tocador.playbackRate = velocidade;
   let t; const limite = new Promise((_, nao) => { t = setTimeout(() => nao(new Error("demorou")), ESPERA); });
   try { await Promise.race([tocador.play(), limite]); } finally { clearTimeout(t); }
 }
 
-export async function tocar(url, botao) {
+// opcoes: lento (bool), fim (função chamada quando o som termina sozinho)
+export async function tocar(url, botao, opcoes = {}) {
   const meu = ++pedido;
-  parar(); botaoAtual = botao;
+  parar(); botaoAtual = botao; velocidade = opcoes.lento ? 0.72 : 1; aoFim = opcoes.fim ?? null;
   const passou = (e) => meu !== pedido || e.name === "AbortError" || e.name === "NotAllowedError";
   try {
     try { if (!direto) throw new Error("reserva"); await peloAudio(url); }
@@ -41,8 +42,17 @@ export async function tocar(url, botao) {
   } catch (e) { if (meu !== pedido) return true; parar(); return false; }
 }
 export function parar() {
-  tocador.pause();
+  aoFim = null; tocador.pause(); globalThis.speechSynthesis?.cancel();
   if (fonte) { fonte.onended = null; try { fonte.stop(); } catch {} fonte = null; }
   botaoAtual?.classList.remove("tocando"); botaoAtual = null;
 }
-tocador.addEventListener("ended", parar);
+function terminou() { const f = aoFim; parar(); f?.(); }
+tocador.addEventListener("ended", terminou);
+// Voz do próprio aparelho: só para palavras que a pessoa cadastra, que não têm arquivo.
+export function falar(texto, lang, botao) {
+  if (!globalThis.speechSynthesis) return false;
+  ++pedido; parar();
+  const fala = new SpeechSynthesisUtterance(texto); fala.lang = lang; fala.rate = 0.9;
+  botaoAtual = botao; botao?.classList.add("tocando"); fala.onend = fala.onerror = () => { if (botaoAtual === botao) parar(); };
+  speechSynthesis.speak(fala); return true;
+}
