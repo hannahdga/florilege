@@ -1,0 +1,110 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; background: var(--fundo); }
+body { margin: 0; color: var(--floresta); font: 400 16px/1.5 var(--fonte-texto); background: var(--fundo); }
+main { max-width: 480px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; outline: none;
+  padding: calc(20px + env(safe-area-inset-top)) 20px calc(100px + env(safe-area-inset-bottom)); }
+h1, h2 { font-family: var(--fonte-titulo); font-weight: 400; color: var(--berinjela); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(28px, 8.7vw, 34px); } h2 { font-size: 23px; }
+p { margin: 0; }
+button, a.botao { font: inherit; color: inherit; touch-action: manipulation; cursor: pointer; }
+button { background: none; border: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--ameixa); outline-offset: 3px; }
+[lang=ru] { font-family: var(--fonte-russo); }
+
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-bottom: 8px; }
+.icone { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--berinjela); flex: none; }
+.icone svg, nav svg, .som svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.apoio { color: var(--verde-medio); }
+.botao { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 12px 20px; border-radius: 27px;
+  background: var(--berinjela); color: var(--fundo) !important; font-weight: 500 !important; text-decoration: none; text-align: center; }
+.botao.sec { background: transparent; color: var(--verde-medio) !important; box-shadow: inset 0 0 0 1.5px var(--verde-medio); }
+.botao:active, .opcao:active, .letra:active { opacity: .75; }
+.pilha { display: grid; gap: 12px; } .espaco { margin-top: 24px; }
+
+nav { position: fixed; inset: auto 0 0; background: var(--fundo); border-top: 1px solid var(--areia); padding-bottom: env(safe-area-inset-bottom); }
+nav div { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+nav a { display: grid; justify-items: center; gap: 2px; padding: 9px 0 8px; font-size: 12px; text-decoration: none; color: var(--verde-medio); }
+nav a[aria-current] { color: var(--berinjela); font-weight: 600; }
+.praticando nav { display: none; } .praticando main { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+
+/* jardim */
+.flor { display: block; width: 100%; height: min(46vh, 380px); margin: 4px 0 12px; }
+.flor .petala { stroke: var(--rosa-antigo); stroke-width: 1; transform-box: view-box; }
+.flor .p0 { fill: transparent; stroke-dasharray: 2.5 3; }
+.flor .p1 { fill: var(--rosa-malva); }
+.flor .p2 { fill: var(--rosa-antigo); stroke: var(--fundo); }
+.resumo { display: grid; grid-template-columns: repeat(3, 1fr); margin: 18px 0 22px; text-align: center; font-size: 13px; }
+.resumo b { display: block; font: 600 30px/1.1 var(--fonte-russo); color: var(--berinjela); font-variant-numeric: lining-nums; }
+.resumo div + div { border-left: 1px solid var(--areia); }
+.aviso { background: var(--rosa-malva); border-radius: 16px; padding: 14px 16px; font-size: 14px; margin-top: 20px; }
+
+/* alfabeto */
+.grade { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0 28px; }
+.letra { display: grid; justify-items: center; align-content: center; min-height: 70px; border-radius: 14px; background: var(--areia); text-decoration: none; color: var(--berinjela); }
+.letra span { font: 600 28px/1.1 var(--fonte-russo); } .letra small { font-size: 11px; color: var(--floresta); text-align: center; line-height: 1.15; }
+.letra.p1 { background: var(--rosa-malva); } .letra.p2 { background: var(--rosa-antigo); } .letra.p2 small { color: var(--berinjela); }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin: 14px 0 26px; }
+.legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 6px; vertical-align: -1px; }
+
+/* ficha */
+.gigante { font: 500 124px/1 var(--fonte-russo); color: var(--berinjela); text-align: center; margin: 0 0 4px; }
+.comum { text-align: center; font-size: 13px; color: var(--verde-medio); margin-bottom: 14px; } .comum span { font: 500 22px/1 var(--fonte-texto); color: var(--floresta); margin-right: 6px; vertical-align: -2px; }
+.soa { text-align: center; font-size: 18px; } .soa b { color: var(--ameixa); font-weight: 600; }
+.som { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border-radius: 18px; background: var(--areia); text-align: left; }
+.som .disco { width: 46px; height: 46px; border-radius: 50%; background: var(--berinjela); color: var(--fundo); display: grid; place-items: center; flex: none; }
+.som.tocando .disco { background: var(--ameixa); box-shadow: 0 0 0 5px var(--rosa-malva); }
+.som .ru { font: 600 28px/1.15 var(--fonte-russo); color: var(--berinjela); display: block; } .som .ru em { font-style: normal; color: var(--ameixa); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.som small { font-size: 14px; display: block; }
+.dica { margin: 18px 0; font-size: 17px; }
+.vizinhas { display: flex; justify-content: space-between; margin-top: 26px; } .vizinhas a { min-height: 44px; display: flex; align-items: center; gap: 8px; color: var(--verde-medio); text-decoration: none; } .vizinhas span { font: 600 24px/1 var(--fonte-russo); }
+
+/* treino */
+.item { display: block; width: 100%; text-align: left; padding: 16px 18px; border-radius: 18px; background: var(--areia); }
+.item b { display: block; font-weight: 600; color: var(--berinjela); } .item span { font-size: 14px; } .item:disabled { opacity: .55; cursor: default; }
+.grupos { display: grid; gap: 8px; margin: 12px 0 28px; }
+.grupo { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 16px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--areia); text-align: left; font-size: 15px; }
+.grupo span { font: 600 18px/1.2 var(--fonte-russo); color: var(--ameixa); white-space: nowrap; font-variant-numeric: lining-nums; }
+.grupo[aria-pressed=true] { background: var(--rosa-malva); box-shadow: inset 0 0 0 2px var(--ameixa); }
+.barra { flex: 1; height: 6px; border-radius: 3px; background: var(--areia); overflow: hidden; } .barra i { display: block; height: 100%; border-radius: 3px; background: var(--salvia); transition: width .3s; }
+.pergunta { min-height: 27vh; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; padding: 12px 0; }
+.pergunta .gigante { font-size: 112px; }
+.ouvir { width: 112px; height: 112px; border-radius: 50%; background: var(--berinjela); color: var(--fundo); display: grid; place-items: center; }
+.ouvir svg { width: 46px; height: 46px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opcao { min-height: 72px; padding: 8px; border-radius: 16px; background: var(--areia); font-size: 18px; font-weight: 500; }
+.opcao.ru { font: 600 36px/1 var(--fonte-russo); color: var(--berinjela); }
+.opcao:disabled { cursor: default; color: var(--floresta); opacity: 1; }
+.opcao.certa { background: var(--salvia); color: var(--berinjela); } .opcao.errada { background: var(--rosa-malva); box-shadow: inset 0 0 0 2px var(--ameixa); }
+.retorno { min-height: 150px; padding-top: 14px; display: grid; gap: 12px; align-content: start; } .retorno b { color: var(--ameixa); }
+
+/* desenhos da marca: a imagem é máscara e a cor vem do tema */
+.floral { background: var(--cor, var(--rosa-antigo)); -webkit-mask: var(--arte) center / cover; mask: var(--arte) center / cover; pointer-events: none; }
+.beija-flor { --arte: var(--beija-flor); } .passaro { --arte: var(--passaro); } .lotus { --arte: var(--lotus); } .peonia { --arte: var(--peonia); }
+.borboleta { width: 72px; aspect-ratio: 4 / 3; background: var(--ameixa); -webkit-mask: var(--borboleta) center / contain no-repeat; mask: var(--borboleta) center / contain no-repeat; pointer-events: none; }
+.estrela { display: inline-block; width: .62em; height: .62em; background: var(--rosa-antigo); vertical-align: .08em; margin-right: .4em; clip-path: polygon(50% 4%, 57% 43%, 96% 50%, 57% 57%, 50% 96%, 43% 57%, 4% 50%, 43% 43%); }
+/* início: o floral envolve a camomila e some atrás do texto */
+.canteiro { position: relative; margin: 14px -20px 18px; padding: 0 20px; overflow: hidden; }
+.canteiro .veu { position: absolute; inset: 0; background: radial-gradient(ellipse 46% 62% at 50% 44%, var(--fundo) 52%, transparent 100%), linear-gradient(var(--fundo), transparent 14%, transparent 86%, var(--fundo)); }
+.canteiro .floral { position: absolute; inset: 0; opacity: .6; }
+.canteiro .flor { position: relative; margin: 0; }
+.canteiro .borboleta { position: absolute; right: 17%; bottom: 25%; transform: rotate(14deg); }
+/* ficha: a letra numa janela em arco, com o floral em volta */
+.janela { position: relative; margin: 4px 0 14px; padding: 20px 20px 0; border-radius: 22px; background: var(--berinjela); overflow: hidden; }
+.janela .floral { position: absolute; inset: 0; --cor: var(--rosa-antigo); opacity: .75; }
+.janela .arco { position: relative; max-width: 250px; margin: 0 auto; padding: 38px 12px 16px; background: var(--fundo); border-radius: 125px 125px 0 0; }
+.janela .gigante { font-size: 108px; margin: 0; } .janela .comum { margin: 6px 0 0; } .janela .comum span { display: block; margin: 0 0 4px; }
+/* fim de treino */
+.faixa { position: relative; height: 210px; margin: 0 0 24px; border-radius: 22px; background: var(--berinjela); overflow: hidden; display: grid; place-items: center; }
+.faixa .floral { position: absolute; inset: 0; } .faixa .selo { position: relative; width: 132px; height: 132px; border-radius: 50%; background: var(--fundo); display: grid; place-items: center; } .faixa .borboleta { width: 92px; }
+
+/* ajustes */
+textarea { width: 100%; min-height: 90px; } .creditos { font-size: 13px; line-height: 1.6; } .creditos a { color: var(--ameixa); overflow-wrap: anywhere; } .creditos ul { padding-left: 18px; }
+section + section { margin-top: 32px; } section h2 { margin-bottom: 8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .flor .petala { transition: fill .5s; } .flor .copa { transform-origin: 160px 340px; animation: brisa 7s ease-in-out infinite alternate; }
+  .canteiro .borboleta { animation: pouso 5s ease-in-out infinite alternate; }
+  @keyframes pouso { from { transform: rotate(14deg); } to { transform: translateY(-5px) rotate(8deg) scaleX(.9); } }
+  @keyframes brisa { from { transform: rotate(-1deg); } to { transform: rotate(1.2deg); } }
+}
+@media (max-height: 640px) { .pergunta { min-height: 21vh; } .pergunta .gigante { font-size: 88px; } .ouvir { width: 92px; height: 92px; } .flor { height: 250px; } .janela .gigante { font-size: 88px; } .janela .arco { padding-top: 26px; } }

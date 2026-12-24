@@ -1,0 +1,28 @@
+/* ÚNICO lugar para cores e fontes. Mudou aqui, mudou no app inteiro.
+   (O manifest e o theme-color do index.html não leem CSS: se trocar --fundo, troque lá também.) */
+@font-face { font-family: "Italiana"; src: url("../fontes/italiana.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../fontes/cormorant-garamond.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../fontes/montserrat.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --berinjela: #48213A;    /* cor principal, botões */
+  --ameixa: #5E3450;       /* destaques */
+  --rosa-antigo: #BCA0A6;  /* apoio, flores do jardim */
+  --rosa-malva: #E9DCDF;   /* fundos suaves */
+  --salvia: #98A898;       /* acerto, progresso */
+  --verde-medio: #4F6154;  /* botões secundários */
+  --floresta: #38403A;     /* texto */
+  --areia: #E4DFD5;        /* cartões */
+  --fundo: #F7F6F1;        /* fundo geral */
+
+  /* desenhos autorais: só o traço, em transparência; a cor vem de quem usa */
+  --beija-flor: url("../arte/beija-flor.webp");
+  --passaro: url("../arte/passaro.webp");
+  --lotus: url("../arte/lotus.webp");
+  --peonia: url("../arte/peonia.webp");
+  --borboleta: url("../arte/borboleta.webp");
+
+  --fonte-titulo: "Italiana", "Cormorant Garamond", serif;
+  --fonte-russo: "Cormorant Garamond", serif;  /* a Italiana não tem cirílico */
+  --fonte-texto: "Montserrat", sans-serif;
+}
